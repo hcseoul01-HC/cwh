@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>청우회 50년 · 운영과 우정</title>
+<meta name="description" content="전주공고 야간부 74년 입학 청우회 — 50년의 우정, 회칙·회계·소통·건강관리">
+<meta name="theme-color" content="#1B4965">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="청우회">
+<meta name="application-name" content="청우회">
+<meta name="format-detection" content="telephone=yes">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #F9F7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F1EDE4;
+    --ink: #1C242B;
+    --ink-muted: #55616D;
+    --primary: #1B4965;
+    --primary-soft: #E4EEF4;
+    --accent: #B87A1E;
+    --accent-soft: #FBF2E1;
+    --green: #246A4D;
+    --green-soft: #E5F3EC;
+    --red: #B43C3C;
+    --red-soft: #FCEAEA;
+    --border: #E2DDD2;
+    --shadow: 0 2px 10px rgba(27, 73, 101, 0.06);
+    --font-scale: 1;
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12171B;
+      --surface: #1A2128;
+      --surface-2: #222B34;
+      --ink: #EEF2F5;
+      --ink-muted: #9AA6B2;
+      --primary: #72B1D8;
+      --primary-soft: #1E3240;
+      --accent: #E0A84B;
+      --accent-soft: #312718;
+      --green: #68C19A;
+      --green-soft: #1A3127;
+      --red: #E57A7A;
+      --red-soft: #381E1E;
+      --border: #2C3640;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Layout */
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    backdrop-filter: blur(8px);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: 'Hahmlet', serif;
+    font-weight: 700;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .brand-text h1 {
+    margin: 0;
+    font-family: 'Hahmlet', serif;
+    font-size: 1.15em;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-text p {
+    margin: 0;
+    font-size: 0.78em;
+    color: var(--ink-muted);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .font-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 0.8em;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .font-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Wide Navigation (Tablet/PC) */
+  .main-wrap {
+    display: flex;
+    flex: 1;
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .side-nav {
+    display: none;
+  }
+
+  .content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @media (min-width: 860px) {
+    .app-shell {
+      padding-bottom: 32px;
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 220px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+      align-self: flex-start;
+    }
+    .bottom-nav {
+      display: none !important;
+    }
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+  .nav-item:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .nav-item.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Bottom Navigation (Phone) */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .bnav-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 2px;
+    font-family: inherit;
+    font-size: 0.72em;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+  .bnav-btn .ico { font-size: 1.35em; line-height: 1.1; }
+  .bnav-btn.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  /* Panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cards & Typography */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    margin: 0 0 10px;
+    font-family: 'Hahmlet', serif;
+    font-size: 1.15em;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.76em;
+    font-weight: 700;
+    font-family: 'Pretendard', sans-serif;
+  }
+  .badge-primary { background: var(--primary-soft); color: var(--primary); }
+  .badge-accent { background: var(--accent-soft); color: var(--accent); }
+  .badge-green { background: var(--green-soft); color: var(--green); }
+  .badge-red { background: var(--red-soft); color: var(--red); }
+
+  .hero {
+    background: linear-gradient(135deg, #1B4965 0%, #2B6285 100%);
+    color: #fff;
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .muted { color: rgba(255,255,255,0.82); }
+  .hero-quote {
+    margin: 12px 0;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.12);
+    border-left: 3px solid #F3C36B;
+    border-radius: 0 10px 10px 0;
+    font-family: 'Hahmlet', serif;
+    font-size: 0.94em;
+    line-height: 1.65;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 640px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .stat-box {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .stat-label {
+    font-size: 0.8em;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+  .stat-val {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .stat-sub {
+    font-size: 0.78em;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* Sub-tabs / Pills */
+  .pill-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    min-width: 0;
+  }
+  .pill-row::-webkit-scrollbar { height: 4px; }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.88em;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Buttons & Inputs */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-green {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+  .btn-sm { padding: 7px 11px; font-size: 0.82em; border-radius: 9px; }
+
+  input[type="text"], input[type="number"], textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.95em;
+  }
+  textarea { resize: vertical; min-height: 76px; }
+
+  /* Lists & Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88em;
+  }
+  th, td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th { color: var(--ink-muted); font-weight: 600; background: var(--surface-2); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid var(--primary-soft);
+    margin: 8px 0;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid var(--surface);
+  }
+  .tl-year {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.9em;
+  }
+  .tl-desc {
+    font-size: 0.92em;
+    margin-top: 2px;
+  }
+
+  /* Accordion */
+  details.acc {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+  details.acc summary {
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  details.acc[open] summary {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Health Check Grid */
+  .check-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    background: var(--surface);
+  }
+  .check-row.done {
+    background: var(--green-soft);
+    border-color: var(--green);
+  }
+
+  /* Posts */
+  .post-item {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: var(--bg);
+  }
+  .post-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .post-body {
+    white-space: pre-wrap;
+    font-size: 0.94em;
+  }
+
+  .muted { color: var(--ink-muted); font-size: 0.88em; }
+  .row-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .toast {
+    position: fixed;
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1C242B;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+  .strike { text-decoration: line-through; color: var(--ink-muted); }
+
+  /* PWA 설치 안내 배너 */
+  .install-banner {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .install-banner .ib-body { flex: 1 1 240px; min-width: 0; }
+  .install-banner .ib-title { font-weight: 700; font-size: 0.95em; }
+  .install-banner .ib-text { font-size: 0.85em; color: var(--ink); line-height: 1.5; margin-top: 2px; }
+  .install-banner .ib-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .save-note {
+    font-size: 0.82em;
+    color: var(--ink-muted);
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin: 0 0 10px;
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-mark">靑</div>
+      <div class="brand-text">
+        <h1>청우회 (靑友會)</h1>
+        <p>1977년 창립 · 50년의 우정</p>
+      </div>
+    </div>
+    <div class="top-actions" aria-label="글자 크기 조절">
+      <button class="font-btn" data-scale="1" onclick="setFontScale(1)">보통</button>
+      <button class="font-btn" data-scale="1.15" onclick="setFontScale(1.15)">크게</button>
+      <button class="font-btn" data-scale="1.3" onclick="setFontScale(1.3)">왕크게</button>
+    </div>
+  </header>
+
+  <div class="main-wrap">
+    <!-- Wide Sidebar -->
+    <nav class="side-nav" aria-label="주요 메뉴">
+      <button class="nav-item active" onclick="switchTab('home')"><span>🏠</span> 홈 · 다가오는 모임</button>
+      <button class="nav-item" onclick="switchTab('heritage')"><span>📜</span> 50년 역사와 가치</button>
+      <button class="nav-item" onclick="switchTab('health')"><span>💚</span> 건강관리 · 안부</button>
+      <button class="nav-item" onclick="switchTab('comm')"><span>💬</span> 소통 · 카톡 공지</button>
+      <button class="nav-item" onclick="switchTab('docs')"><span>📚</span> 자료실 · 회칙·장부</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- 1. HOME -->
+      <section id="tab-home" class="tab-panel active">
+        <!-- PWA 설치 안내 -->
+        <div class="install-banner" id="install-banner">
+          <div class="ib-body">
+            <div class="ib-title">📱 앱으로 설치 (홈 화면에 추가)</div>
+            <div class="ib-text" id="install-text">홈 화면에 추가하면 앱처럼 아이콘으로 열리고, 인터넷이 없어도 열립니다.</div>
+          </div>
+          <div class="ib-actions">
+            <button class="btn btn-accent btn-sm" id="install-btn" style="display:none;" onclick="doInstall()">홈 화면에 추가</button>
+            <button class="btn btn-sm" onclick="dismissInstall()">나중에</button>
+          </div>
+        </div>
+
+        <div class="card hero">
+          <div class="row-gap" style="justify-content:space-between;">
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">전주공고 야간부 74년 입학 동기</span>
+            <span class="badge" style="background:#F3C36B;color:#1C242B;" id="d50-badge">50주년 준비</span>
+          </div>
+          <h2 style="margin:10px 0 4px;font-family:'Hahmlet',serif;font-size:1.35em;">함께 걸어온 반세기, 건강하게 이어갈 내일</h2>
+          <p class="muted" style="margin:0;">1977년 8월 15일 창립 · 회원 13명 · 청사모와 함께하는 평생 공동체</p>
+          <div class="hero-quote">
+            “백제의 고도 전주에서 맑고 푸른 새 야망으로 가득 찬 친우들이 모여 진실한 마음과 우정을 바탕으로 생사고락을 같이 하기로 맹세하고… 푸를청(靑) 벗우(友) 모임회(會)의 ‘청우회’를 발족한다.”
+          </div>
+          <div class="row-gap">
+            <span class="badge" id="home-officer-chair" style="background:rgba(255,255,255,0.18);color:#fff;">2026 회장: 최휘</span>
+            <span class="badge" id="home-officer-sec" style="background:rgba(255,255,255,0.18);color:#fff;">2026 총무: 한종석</span>
+          </div>
+        </div>
+
+        <!-- Upcoming Event: 12/25 Songnyeonhoe -->
+        <div class="card">
+          <div class="card-title">
+            <span>🎄 다가오는 공식 행사 · 2026 송년회</span>
+            <span class="badge badge-accent">부부 동반</span>
+          </div>
+          <div class="grid-2">
+            <div class="stat-box">
+              <div class="stat-label">일시</div>
+              <div class="stat-val" style="font-size:1.05em;">2026년 12월 25일 (금) 18:00</div>
+              <div class="stat-sub">성탄절 저녁 · 2차 당일 현장 결정</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">장소 · 주차</div>
+              <div class="stat-val" style="font-size:1.05em;">전주 ‘연가’ (중화산동)</div>
+              <div class="stat-sub">완산구 어은로 28 · 1층 전용 주차장</div>
+            </div>
+          </div>
+          <div class="row-gap mt-12">
+            <a class="btn btn-sm" href="tel:063-228-3301">📞 연가 전화 (063-228-3301)</a>
+            <button class="btn btn-primary btn-sm" id="rsvp-btn" onclick="toggleRsvp()">내 참석 표시하기</button>
+            <span class="muted" id="rsvp-status"></span>
+          </div>
+        </div>
+
+        <!-- Quick Dashboard -->
+        <div class="grid-3">
+          <div class="card" style="margin-bottom:0;">
+            <div class="stat-label">현재 회비 잔액 (실시간 장부)</div>
+            <div class="stat-val" id="home-balance" style="color:var(--primary);">8,026,546원</div>
+            <div class="stat-sub">2026.1월 인계 기준 · 연회비 30만원</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="stat-label">이번 달 건강 체크</div>
+            <div class="stat-val" id="home-health-score">0 / 4 완료</div>
+            <div class="stat-sub">매일 가벼운 걷기·물·혈압 챙기기</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="stat-label">이달의 생일 회원</div>
+            <div class="stat-val" id="home-bday-summary">음력 10~11월 확인</div>
+            <div class="stat-sub">자료실에서 전체 생일표 보기</div>
+          </div>
+        </div>
+
+        <div class="card mt-12">
+          <div class="card-title">
+            <span>⚡ 회장·총무 빠른 실행</span>
+          </div>
+          <div class="row-gap">
+            <button class="btn btn-sm" onclick="switchTab('comm')">📋 카톡 공지문 만들기</button>
+            <button class="btn btn-sm" onclick="switchTab('docs'); showDocSub('rules')">⚖️ 2026 개정 회칙 보기</button>
+            <button class="btn btn-sm" onclick="switchTab('docs'); showDocSub('finance')">💰 경비 1/N 계산기</button>
+            <button class="btn btn-accent btn-sm" onclick="askDanpung()">✨ 단풍이에게 수정 맡기기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 50 YEARS HERITAGE -->
+      <section id="tab-heritage" class="tab-panel">
+        <div class="card">
+          <div class="card-title">
+            <span>🏛️ 청우회 50년 시간의 가치</span>
+            <span class="badge badge-primary">1977 ~ 2027</span>
+          </div>
+          <p class="muted" style="margin-top:0;">
+            1974년 전주공업고등학교 야간부 입학 후, 1977년 8월 15일 창립총회를 연 이래 반세기 동안 흔들림 없이 서로의 삶을 지켜온 13명의 벗들입니다.
+          </p>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-year">1974년</div>
+              <div class="tl-desc">전주공업고등학교 야간부 입학 — 고단한 주경야독 속에서 다진 동기애의 출발</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">1977년 3월 · 8월 15일</div>
+              <div class="tl-desc">청우회 발족 추진위원회 구성 및 창립총회 개최. <strong>창립취지문</strong>과 초대 정관 공포</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">1996 ~ 2014년</div>
+              <div class="tl-desc">세월의 변화에 맞춰 수차례 회칙 정비(1996, 2008, 2011, 2012, 2013, 2014년 개정). 고교 입학금 조항 정리 등 현실화</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2018년 1월 26일</div>
+              <div class="tl-desc"><strong>임원 번호뽑기 순번제</strong>(0번~12번, 총무→회장 승계) 도입 및 <strong>본인·배우자 애사 100만원(2027년까지 10년 한시)</strong> 신설</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2023 ~ 2025년</div>
+              <div class="tl-desc">월례회 동·하절기 시간 정립, 원거리 관광 50%(7명) 보조 규정, 2025년 연회비 30만원·특별행사비 250만원·매월 마지막 금요일 명문화</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2026년 1월 30일 (현재)</div>
+              <div class="tl-desc">최휘 회장·한종석 총무 승계. 야유회 존속 표결(2:9 부결 → “기회 있을 때 함께 가자”), 특별행사·월례회 겸행 가결, 입원 지원 조항 삭제</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2027년 8월 15일</div>
+              <div class="tl-desc"><strong>청우회 창립 50주년</strong> — 70세 기념과 함께 반세기 우정을 기리는 해</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🕊️ 50주년 타임캡슐 · 우리의 한마디</span>
+          </div>
+          <p class="muted" style="margin-top:0;">우여곡절을 함께 넘긴 친구들에게, 그리고 내년 50주년을 맞는 우리에게 한 줄 기록을 남겨 보세요.</p>
+          <div class="grid-2">
+            <input type="text" id="tc-author" placeholder="이름 (예: 최휘)">
+            <input type="text" id="tc-msg" placeholder="50주년에 남기고 싶은 한마디">
+          </div>
+          <div class="mt-8">
+            <button class="btn btn-primary btn-sm" onclick="addTimeCapsule()">기록 남기기</button>
+          </div>
+          <div id="tc-list" class="mt-12"></div>
+        </div>
+      </section>
+
+      <!-- 3. HEALTH & WELLBEING -->
+      <section id="tab-health" class="tab-panel">
+        <div class="card">
+          <div class="card-title">
+            <span>💚 오늘의 건강 체크인</span>
+            <span class="badge badge-green" id="health-date-badge">오늘</span>
+          </div>
+          <p class="muted" style="margin-top:0;">“오래도록 건강하게 만나는 것이 최고의 우정입니다.” 매일 가볍게 4가지만 체크해 보세요.</p>
+          <div id="health-checks"></div>
+
+          <div class="grid-2 mt-12">
+            <div>
+              <label class="stat-label" for="bp-input">오늘 혈압 / 컨디션 메모 (선택)</label>
+              <input type="text" id="bp-input" placeholder="예: 125/80, 컨디션 좋음" onchange="saveHealthNote()">
+            </div>
+            <div>
+              <label class="stat-label" for="steps-input">오늘 걸음 수 목표 (보)</label>
+              <input type="number" id="steps-input" placeholder="예: 6000" onchange="saveHealthNote()">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🩺 70세 전후 동기들을 위한 건강 수칙</span>
+          </div>
+          <div class="grid-2">
+            <div class="stat-box">
+              <div class="stat-val" style="font-size:1em;">❄️ 겨울철 아침 혈압·낙상 주의</div>
+              <div class="stat-sub mt-8">기상 직후 바로 찬 바람을 쐬지 말고, 물 한 잔과 실내 스트레칭 후 외출하세요.</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" style="font-size:1em;">🥗 모임 식사·음주 페이스</div>
+              <div class="stat-sub mt-8">월례회·송년회 때는 단백질·채소 먼저 드시고, 2차에서는 물과 번갈아 가볍게 즐기세요.</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" style="font-size:1em;">🦵 근력·균형 10분 투자</div>
+              <div class="stat-sub mt-8">야유회·여행을 거뜬히 함께하려면 허벅지 근력(의자 앉았다 일어나기 10회×2)이 보약입니다.</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" style="font-size:1em;">💊 정기검진 · 안부 나누기</div>
+              <div class="stat-sub mt-8">병원 다녀온 이야기, 좋은 건강 정보도 단톡방과 안부 게시판에 편하게 나눠 주세요.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. COMMUNICATION & KAKAO NOTICE -->
+      <section id="tab-comm" class="tab-panel">
+        <div class="card">
+          <div class="card-title">
+            <span>💬 안부 · 근황 게시판</span>
+            <span class="badge badge-primary">소통 공간</span>
+          </div>
+          <p class="save-note">💾 현재 입력 내용은 이 기기 브라우저에 저장됩니다. 글은 내 폰에만 남습니다.</p>
+          <div class="grid-2">
+            <input type="text" id="post-author" placeholder="작성자 이름 (예: 최휘)">
+            <select id="post-tag">
+              <option value="안부">안부 인사</option>
+              <option value="건강">건강 소식</option>
+              <option value="모임">모임 제안</option>
+              <option value="사진/추억">추억 이야기</option>
+            </select>
+          </div>
+          <textarea id="post-body" class="mt-8" placeholder="친구들에게 전하고 싶은 근황이나 안부를 적어 주세요."></textarea>
+          <div class="mt-8">
+            <button class="btn btn-primary btn-sm" onclick="addPost()">글 올리기</button>
+          </div>
+          <div id="post-list" class="mt-12"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📋 카카오톡 공지문 원클릭 생성기</span>
+            <span class="badge badge-accent">복사 최적화</span>
+          </div>
+          <p class="muted" style="margin-top:0;">카톡방에 복사했을 때 글자가 깨지지 않도록 특수기호 없이 정중한 회장 명의 공지문을 만들어 드립니다.</p>
+          <div class="grid-3">
+            <div>
+              <label class="stat-label" for="tpl-type">공지 종류</label>
+              <select id="tpl-type" onchange="renderNotice()">
+                <option value="yearend">2026 송년회 안내 (연가)</option>
+                <option value="monthly">정기 월례회 안내</option>
+                <option value="condolence">애경사 안내</option>
+              </select>
+            </div>
+            <div>
+              <label class="stat-label" for="tpl-date">일시</label>
+              <input type="text" id="tpl-date" value="2026년 12월 25일(금) 오후 6시" oninput="renderNotice()">
+            </div>
+            <div>
+              <label class="stat-label" for="tpl-place">장소 / 비고</label>
+              <input type="text" id="tpl-place" value="연가 (전주시 완산구 어은로 28, 063-228-3301)" oninput="renderNotice()">
+            </div>
+          </div>
+          <textarea id="tpl-output" class="mt-8" style="min-height:170px;" readonly></textarea>
+          <div class="row-gap mt-8">
+            <button class="btn btn-green btn-sm" onclick="selectNotice()">📋 공지문 전체 선택 (길게 눌러 복사)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DOCS & MANAGEMENT -->
+      <section id="tab-docs" class="tab-panel">
+        <div class="pill-row">
+          <button class="pill active" data-sub="rules" onclick="showDocSub('rules')">⚖️ 회칙 · 개정안</button>
+          <button class="pill" data-sub="officers" onclick="showDocSub('officers')">🧭 임원 · 유사순서</button>
+          <button class="pill" data-sub="finance" onclick="showDocSub('finance')">💰 회계 · 1/N 계산</button>
+          <button class="pill" data-sub="members" onclick="showDocSub('members')">👥 회원 · 생일 · 애경사</button>
+        </div>
+
+        <!-- Sub: Rules -->
+        <div id="doc-rules" class="doc-sub">
+          <div class="card">
+            <div class="card-title">
+              <span>⚖️ 청우회 회칙 (2025.1.24 기준 + 2026.1.30 총회 의결 반영)</span>
+            </div>
+            <div class="stat-box" style="background:var(--accent-soft);margin-bottom:12px;">
+              <strong>2026년 1월 30일 정기총회 의결 요약 (섬진강)</strong>
+              <ul style="margin:6px 0 0;padding-left:18px;font-size:0.9em;">
+                <li><strong>야유회 존속:</strong> 생략 후 비축안 표결 → 찬성 2 / 반대 9 <strong>부결</strong> (현행대로 진행)</li>
+                <li><strong>월례회·특별행사 겸행 신설:</strong> 찬성 7명 <strong>가결</strong> (겸행 시 해당 월 유사 순서는 다음 달로 순연)</li>
+                <li><strong>제19조 4항(20일 이상 입원 지원) 삭제:</strong> 찬성 10명 <strong>가결</strong></li>
+              </ul>
+            </div>
+
+            <details class="acc" open>
+              <summary>제1장 총칙 (제1조 ~ 제11조) <span>▼</span></summary>
+              <div style="font-size:0.92em;">
+                <p><strong>제1조(명칭)</strong> 본회의 명칭은 청우회(이하 본회)라 칭한다.</p>
+                <p><strong>제2조(목적)</strong> 본 회를 통한 회원 각자 인생이 행복해지는 데 기여함에 있다.</p>
+                <p><strong>제3조(사업)</strong> 1. 회비를 적립하여 회원간 친목도모를 위한 행사를 한다. 2. 회원 애·경사에는 최선의 도움을 준다. 3. 어려운 회원가족 발생시 돕기에 관한 사업을 한다.</p>
+                <p><strong>제4조(회원 자격)</strong> 본회 존재이유인 “제2조의 목적” 달성에 성실히 노력하며 기본적인 “예의”, “도의”, “의무”를 다하는 자.</p>
+                <p><strong>제5조(임원 구성)</strong> 회장 1인, 총무 1인을 둔다.</p>
+                <p><strong>제6조(임원의 직무)</strong> 1. 회장은 본회를 대표하여 모든 회의 및 행사를 주관한다. 2. 총무는 회무 및 재정을 총괄한다.</p>
+                <p><strong>제7조(임원의 임기)</strong> 임원 임기는 1년이며 연임하지 않는다.</p>
+                <p><strong>제8조(회의)</strong> 1. 정기총회(매년 1월 중, 10일 전 통보) 2. 월례회(매월 마지막 금요일, 동절기 11~3월 18시 / 하절기 4~10월 19시, 유사가 임원과 협의 변경 가능) 3. 송년회(매년 12월 중) 4. 임시총회(회원 1/3 동의).</p>
+                <p><strong>제9조(의결방법)</strong> 무기명 투표 원칙, 과반수 참석·과반수 찬성 가결(동수 시 회장 재량). 반목 우려 없을 시 거수 가능.</p>
+                <p><strong>제10조(운영재정)</strong> 1. 연회비 30만원(2025.1 개정) 2. 기부 재산 3. 기타 취득 재산 4. 제16조 2항 특별 각출금.</p>
+                <p><strong>제11조(회칙 개정)</strong> 정기총회에서 개정한다.</p>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary>제2장 세부운영규정 (제12조 ~ 제18조) <span>▼</span></summary>
+              <div style="font-size:0.92em;">
+                <p><strong>제12조(권리)</strong> 선거권·피선거권, 회의 질의·발언·의결권.</p>
+                <p><strong>제13조(의무)</strong> 회의·행사 참석(불참·지각 시 통보), 사업 적극 참여, 의결사항 준수.</p>
+                <p><strong>제14조(임원 선출)</strong> 2018.1.26 번호뽑기 순번제(0번 김열홍~12번 이성진). 총무가 다음 해 회장으로 승진하고 다음 번호가 총무가 됨.</p>
+                <p><strong>제15조(특별행사)</strong> 1. 본인·배우자 조의 2. 부모·처부모 조의 3. 하계 야유회 4. 연말 송년회 5. 부부동반 등 기타 행사.</p>
+                <p><strong>제16조(금전 출납)</strong> 1. 총무는 정기총회 때 서면 또는 청우회 SNS에 상세 결산 보고. 2. 한도 초과·미규정 특별행사는 임시총회 또는 월례회 의결 후 시행 및 SNS 정산 보고.</p>
+                <p><strong>제17조(탈퇴 및 제명)</strong> 자의 탈퇴 또는 1년 이상 무통보 미납·불참 시 총회 의결 제명. 기 납부 회비는 반환하지 않음.</p>
+                <p><strong>제18조(행사 추진관련)</strong> 1. 월례회 식대는 별표1 유사순서에 의해 유사자가 부담. 2. 공식 특별행사 달은 유사자가 없다(다음 달로 순연). 3. 유사자가 특별지·특별식으로 단합대회 겸 월례회를 할 때는 통상 유사경비(20만원 정도)만 부담하고 초과분은 회 재정 지출.<br><span class="badge badge-green">2026.1 신설안</span> 하계야유회 또는 송년회 개최 시 해당 월 월례회와 겸행 가능하며, 해당 월 유사 순서는 다음 달로 순연.</p>
+              </div>
+            </details>
+
+            <details class="acc" open>
+              <summary>제3장 경·조비 및 기타 사업 지출기준 (제19조) <span>▼</span></summary>
+              <div style="font-size:0.92em;">
+                <p>1. <strong>본인 및 부인 사망:</strong> 100만원 + 조화 <span class="muted">(2027년까지 10년 한시 규정)</span></p>
+                <p>2. <strong>부모 및 처부모 상:</strong> 조의금 50만원 + 조화(10만원 상당)</p>
+                <p>3. <strong>자녀 결혼:</strong> 화환(10만원 상당) ※ 축의금은 각자 부담</p>
+                <p class="strike">4. 회원(직계) 20일 이상 입원: 10만원 + 3만원 상당 꽃다발 → <strong>2026.1.30 총회 삭제 의결</strong></p>
+                <p>5. <strong>하계야유회 · 연말송년회:</strong> 연간 총 <strong>250만원 한도</strong> 내 임원 재량 추진</p>
+                <p>6. <strong>1박 이상 원거리 관광여행:</strong> 제16조 2항에 따라 월례회 상정. 회원 100% 참여 원칙, 50%(7명) 이상 참석 시 재정 보조 가능.</p>
+                <p>7. <strong>초과지출 분담:</strong> 5항·6항 한도 초과 시 참가자가 <strong>1/N 각출 충당</strong></p>
+                <p>8. <strong>총무 업무보조비:</strong> 연 10만원</p>
+                <p>9. <strong>개업·이사 등 축하연 초대 시:</strong> 10만원 축하금</p>
+                <p>10. <strong>미규정 사안:</strong> 임시총회 또는 월례회에서 우선 정하여 지출하고 정기총회 때 회칙 개정.</p>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary>제4장 부칙 & 총무의 직무 <span>▼</span></summary>
+              <div style="font-size:0.92em;">
+                <p><strong>부칙:</strong> 1. 미명시 사항은 통상 관례. 2. 정기총회 장소는 전주 개최 원칙. 3. 거주지·전화번호 변동 시 임원에게 통보.</p>
+                <p><strong>총무의 직무(제6조):</strong> 회무·재정 총괄, 정기총회 서면/SNS 결산 보고, 월례회·유사자 일정 조율 및 공지, 행사 예산·지출 관리, 회원 연락처 업데이트, 경조사 지출 집행.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Sub: Officers & Rotation -->
+        <div id="doc-officers" class="doc-sub" style="display:none;">
+          <div class="card">
+            <div class="card-title">
+              <span>🧭 임원 승계 순번 (제14조) & 별표1 유사 순서</span>
+            </div>
+            <div class="grid-2">
+              <div class="stat-box">
+                <div class="stat-label" id="off-cur-label">올해 임원 (회칙 제14조 자동 갱신)</div>
+                <div class="stat-val" id="off-cur-val" style="font-size:1.05em;">회장 최휘(8번) · 총무 한종석(9번)</div>
+                <div class="stat-sub" id="off-next-val">다음 해 예정: 회장 한종석 · 총무 박병철(10번)</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">별표1 유사 순서 (월례회)</div>
+                <div class="stat-sub" style="color:var(--ink);font-weight:600;">
+                  1.전기연 → 2.박철민 → 3.이대일 → 4.곽정훈 → 5.한종석 → 6.이갑로 → 7.김열홍 → 8.임태빈 → 9.최휘 → 10.박병철 → 11.구정만 → 12.이성진 → 13.유봉식 (→ 1번으로)
+                </div>
+                <div class="stat-sub">※ 순서를 바꾸어도 다음 해에는 원래 유사순서를 따름</div>
+              </div>
+            </div>
+            <div class="table-wrap mt-12">
+              <table>
+                <thead>
+                  <tr><th>임원순번</th><th>성명</th><th>유사순번</th><th>임원 이력/예정</th></tr>
+                </thead>
+                <tbody id="rotation-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub: Finance & Calculator -->
+        <div id="doc-finance" class="doc-sub" style="display:none;">
+          <div class="card">
+            <div class="card-title">
+              <span id="fin-title">💰 2026 회비 입출금 장부</span>
+              <button class="btn btn-sm" id="treasurer-toggle-btn" onclick="openOfficerAuth()">🔐 회장·총무 인증</button>
+            </div>
+            <p class="muted" style="margin-top:0;">
+              계좌: 전북 1021-01-9760681 · 일반 회원은 조회 전용입니다. <strong id="fin-officer-names">2026년 회장(최휘)·총무(한종석)</strong>만 인증 후 입력·수정할 수 있습니다.
+            </p>
+            <p class="save-note">💾 현재 입력 내용은 서버가 아니라 <strong>이 기기 브라우저</strong>에 저장됩니다. 내 폰에서 입력한 장부는 다른 회원의 폰에는 보이지 않습니다.</p>
+            <div class="grid-3">
+              <div class="stat-box">
+                <div class="stat-label">총 입금 (이월 포함)</div>
+                <div class="stat-val" id="fin-total-in">8,091,546원</div>
+                <div class="stat-sub">2025년 말 이월 7,491,546원 포함</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">총 출금</div>
+                <div class="stat-val" id="fin-total-out" style="color:var(--red);">65,000원</div>
+                <div class="stat-sub">2026년 1월 이후 지출 합계</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">현재 잔액</div>
+                <div class="stat-val" id="fin-balance" style="color:var(--green);">8,026,546원</div>
+                <div class="stat-sub">입력·수정 시 자동 계산</div>
+              </div>
+            </div>
+
+            <!-- Officer Auth Box -->
+            <div id="officer-auth-box" style="display:none; margin-top:14px; padding:14px; border:1px solid var(--accent); border-radius:12px; background:var(--accent-soft);">
+              <strong>🔐 당해 연도 임원(회장·총무) 권한 확인</strong>
+              <p class="muted" style="margin:4px 0 10px;">회칙 제14조 순번에 따라 올해 임원만 회계 장부를 수정할 수 있습니다. (초기 인증번호: <code>1977</code>)</p>
+              <div class="grid-3">
+                <div>
+                  <label class="stat-label" for="auth-officer">임원 선택</label>
+                  <select id="auth-officer"></select>
+                </div>
+                <div>
+                  <label class="stat-label" for="auth-pin">임원 인증번호 (4자리)</label>
+                  <input type="password" id="auth-pin" inputmode="numeric" placeholder="초기번호 1977">
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:6px;">
+                  <button class="btn btn-primary btn-sm" onclick="verifyOfficer()">인증하기</button>
+                  <button class="btn btn-sm" onclick="closeOfficerAuth()">닫기</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Treasurer Editor Form (hidden unless verified) -->
+            <div id="treasurer-panel" style="display:none; margin-top:14px; padding:14px; border:1px solid var(--primary); border-radius:12px; background:var(--primary-soft);">
+              <div class="save-note" style="background:rgba(255,255,255,0.6);">현재 입력 내용은 이 기기 브라우저에 저장됩니다.</div>
+              <div class="row-gap" style="justify-content:space-between; margin-bottom:8px;">
+                <strong id="tx-form-title">✍️ 회비 입출금 내역 추가</strong>
+                <div class="row-gap">
+                  <span class="badge badge-green" id="active-officer-badge">인증됨</span>
+                  <button class="btn btn-sm" id="tx-cancel-edit" style="display:none;" onclick="cancelEditTx()">수정 취소</button>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div>
+                  <label class="stat-label" for="tx-date">일자</label>
+                  <input type="text" id="tx-date" placeholder="YYYY-MM-DD">
+                </div>
+                <div>
+                  <label class="stat-label" for="tx-type">구분</label>
+                  <select id="tx-type">
+                    <option value="in">입금 (+)</option>
+                    <option value="out">출금 (-)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="stat-label" for="tx-cat">항목</label>
+                  <select id="tx-cat">
+                    <option value="연회비">연회비</option>
+                    <option value="찬조금">찬조금</option>
+                    <option value="이자/기타">이자/기타</option>
+                    <option value="월례회/유사비">월례회/유사비</option>
+                    <option value="야유회">야유회</option>
+                    <option value="송년회">송년회</option>
+                    <option value="경조사">경조사</option>
+                    <option value="총무업무비">총무업무비</option>
+                    <option value="이월금">이월금</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-3 mt-8">
+                <div>
+                  <label class="stat-label" for="tx-who">입금자 / 대상</label>
+                  <input type="text" id="tx-who" placeholder="예: 홍길동 또는 식당명">
+                </div>
+                <div>
+                  <label class="stat-label" for="tx-memo">내용 / 비고</label>
+                  <input type="text" id="tx-memo" placeholder="예: 2026년 연회비 납부">
+                </div>
+                <div>
+                  <label class="stat-label" for="tx-amount">금액 (원)</label>
+                  <input type="number" id="tx-amount" placeholder="예: 300000">
+                </div>
+              </div>
+              <div class="row-gap mt-8" style="justify-content:space-between;">
+                <button class="btn btn-primary btn-sm" id="tx-submit-btn" onclick="saveTx()">내역 추가하기</button>
+                <div class="row-gap">
+                  <input type="text" id="new-pin-input" placeholder="새 인증번호(선택)" style="width:140px;padding:6px 9px;font-size:0.82em;">
+                  <button class="btn btn-sm" onclick="changeOfficerPin()">번호 변경</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap mt-12">
+              <table>
+                <thead>
+                  <tr><th>일자</th><th>구분</th><th>항목</th><th>대상/내용</th><th class="num">금액</th><th class="tx-admin-col" style="display:none;">관리</th></tr>
+                </thead>
+                <tbody id="tx-tbody"></tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size:1em;margin:16px 0 8px;">🧮 야유회·송년회 1/N 분담금 자동 계산기</h3>
+            <p class="muted" style="margin-top:0;">(참고: 2025년 결산 총 지출 3,535,280원 - 한도·찬조 3,300,000원 = 1인당 약 18,098원)</p>
+            <div class="grid-3">
+              <div>
+                <label class="stat-label" for="calc-total">총 행사 지출액 (원)</label>
+                <input type="number" id="calc-total" value="3535280" oninput="calcSplit()">
+              </div>
+              <div>
+                <label class="stat-label" for="calc-support">회 지원+찬조금 합계 (원)</label>
+                <input type="number" id="calc-support" value="3300000" oninput="calcSplit()">
+              </div>
+              <div>
+                <label class="stat-label" for="calc-people">분담 인원 (명)</label>
+                <input type="number" id="calc-people" value="13" oninput="calcSplit()">
+              </div>
+            </div>
+            <div class="stat-box mt-8" id="calc-result"></div>
+
+            <h3 style="font-size:1em;margin:16px 0 8px;">✅ <span id="dues-year-label">2026</span>년 연회비(30만원) 납부 현황</h3>
+            <p class="muted" style="margin-top:0;" id="dues-hint">일반 회원은 조회 전용입니다. 회장·총무 인증 시 납부 상태를 변경할 수 있습니다.</p>
+            <div id="dues-grid" class="grid-3"></div>
+          </div>
+        </div>
+
+        <!-- Sub: Members & Birthdays & Condolences -->
+        <div id="doc-members" class="doc-sub" style="display:none;">
+          <div class="card">
+            <div class="card-title">
+              <span>👥 회원 명부 · 청사모 · 생일 · 애경사</span>
+              <button class="btn btn-sm" id="phone-mask-btn" onclick="phoneNotice()">🔒 연락처 보기</button>
+            </div>
+            <p class="muted" style="margin-top:0;">
+              ※ 개인정보 보호를 위해 전화번호는 <strong>끝 4자리만</strong> 표시됩니다. 전체 번호는 청우회 회장·총무가 보관하고 있으니 필요하실 때 문의해 주세요. (2021년 기준 자료이므로 변동 시 임원에게 알려 주세요.)
+            </p>
+            <input type="text" id="member-search" placeholder="회원 또는 배우자 이름으로 검색..." oninput="renderMembers()">
+            <div class="table-wrap mt-12">
+              <table>
+                <thead>
+                  <tr><th>회원</th><th>배우자(청사모)</th><th>생일</th><th>연락처</th><th>애경사 기록(2021 기준)</th></tr>
+                </thead>
+                <tbody id="members-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Nav (Phone) -->
+  <nav class="bottom-nav" aria-label="하단 메뉴">
+    <button class="bnav-btn active" onclick="switchTab('home')"><span class="ico">🏠</span><span>홈</span></button>
+    <button class="bnav-btn" onclick="switchTab('heritage')"><span class="ico">📜</span><span>50년</span></button>
+    <button class="bnav-btn" onclick="switchTab('health')"><span class="ico">💚</span><span>건강</span></button>
+    <button class="bnav-btn" onclick="switchTab('comm')"><span class="ico">💬</span><span>소통</span></button>
+    <button class="bnav-btn" onclick="switchTab('docs')"><span class="ico">📚</span><span>자료실</span></button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MEMBERS = [
+  { name: "김열홍", spouse: "박옥선", ord: 0, yusa: 7, bday: "음 7월 24일 / 배우자 음 8월 18일", phone: "010-****-3297", history: "모(2008.11.13), 빙모(2012.7.9)", dues26: false },
+  { name: "이대일", spouse: "신미자", ord: 1, yusa: 3, bday: "음 6월 7일 / 배우자 음 1월 20일", phone: "010-****-6920", history: "모(2007.4)", dues26: false },
+  { name: "구정만", spouse: "김인자", ord: 2, yusa: 11, bday: "음 2월 16일 / 배우자 음 4월 23일", phone: "010-****-9632", history: "기록 정리", dues26: false },
+  { name: "박철민", spouse: "김미자", ord: 3, yusa: 2, bday: "음 3월 22일 / 배우자 양 5월 6일", phone: "010-****-7912", history: "모(2020.11.20)", dues26: false },
+  { name: "임태빈", spouse: "이명신", ord: 4, yusa: 8, bday: "음 10월 5일 / 배우자 음 1월 21일", phone: "010-****-4807", history: "부(2020.1.1), 모(2021.7.7), 빙부(2016.1.31)", dues26: true },
+  { name: "유봉식", spouse: "박명희", ord: 5, yusa: 13, bday: "음 3월 21일 / 배우자 음 4월 8일", phone: "010-****-4800", history: "모(2020.3.13), 빙부(2010.2)", dues26: false },
+  { name: "곽정훈", spouse: "조환배", ord: 6, yusa: 4, bday: "음 10월 6일 / 배우자 음 10월 6일", phone: "010-****-5523", history: "빙부(2012.12.1)", dues26: false },
+  { name: "전기연", spouse: "강정순", ord: 7, yusa: 1, bday: "음 12월 29일 / 배우자 음 8월 2일", phone: "010-****-5479", history: "기록 정리", dues26: false },
+  { name: "최휘", spouse: "박향자", ord: 8, yusa: 9, bday: "양 1월 25일", phone: "010-****-9572", history: "모(2020.11.9)", dues26: false },
+  { name: "한종석", spouse: "박영옥", ord: 9, yusa: 5, bday: "음 11월 26일 / 배우자 음 2월 9일", phone: "010-****-9978", history: "기록 정리", dues26: true },
+  { name: "박병철", spouse: "송혜숙", ord: 10, yusa: 10, bday: "음 9월 23일 / 배우자 음 7월 24일", phone: "010-****-5161", history: "모(2010.11), 빙모(2010.11)", dues26: false },
+  { name: "이갑로", spouse: "이은희", ord: 11, yusa: 6, bday: "음 8월 9일 / 배우자 음 10월 17일", phone: "010-****-8726", history: "부(2007.9), 모(2017.11.15), 빙모(2020.7.7)", dues26: false },
+  { name: "이성진", spouse: "박광숙", ord: 12, yusa: 12, bday: "음 4월 4일 / 배우자 음 1월 18일", phone: "010-****-8263", history: "모(2013.3.29)", dues26: false }
+];
+
+const HEALTH_ITEMS = [
+  { id: "walk", label: "🚶 가벼운 걷기 · 산책 20분 이상" },
+  { id: "water", label: "💧 따뜻한 물 충분히 마시기" },
+  { id: "med", label: "💊 혈압·영양제·약 챙겨 먹기" },
+  { id: "stretch", label: "🧘 목·허리·무릎 스트레칭" }
+];
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+/* Font Scale */
+function setFontScale(scale) {
+  document.documentElement.style.setProperty("--font-scale", scale);
+  localStorage.setItem("cw_font_scale", String(scale));
+  document.querySelectorAll(".font-btn").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.scale) === scale);
+  });
+}
+
+/* Navigation */
+function switchTab(id) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  const idxMap = { home: 0, heritage: 1, health: 2, comm: 3, docs: 4 };
+  document.querySelectorAll(".side-nav .nav-item").forEach((b, i) => b.classList.toggle("active", i === idxMap[id]));
+  document.querySelectorAll(".bottom-nav .bnav-btn").forEach((b, i) => b.classList.toggle("active", i === idxMap[id]));
+  sessionStorage.setItem("cw_active_tab", id);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showDocSub(sub) {
+  document.querySelectorAll(".doc-sub").forEach(el => el.style.display = "none");
+  document.getElementById("doc-" + sub).style.display = "block";
+  document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.sub === sub));
+}
+
+/* D-Day to 50th Anniversary */
+function updateD50() {
+  const now = new Date();
+  const target = new Date(2027, 7, 15);
+  const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+  const el = document.getElementById("d50-badge");
+  el.textContent = diff > 0 ? "50주년 D-" + diff : "창립 50주년";
+}
+
+/* RSVP */
+function renderRsvp() {
+  const joined = localStorage.getItem("cw_rsvp_2026_12_25") === "yes";
+  const btn = document.getElementById("rsvp-btn");
+  const st = document.getElementById("rsvp-status");
+  if (joined) {
+    btn.textContent = "✅ 참석 예정 (취소하려면 탭)";
+    btn.className = "btn btn-green btn-sm";
+    st.textContent = "12월 25일 연가 참석으로 표시됨";
+  } else {
+    btn.textContent = "내 참석 표시하기";
+    btn.className = "btn btn-primary btn-sm";
+    st.textContent = "참석 여부를 표시해 두세요";
+  }
+}
+function toggleRsvp() {
+  const cur = localStorage.getItem("cw_rsvp_2026_12_25") === "yes";
+  localStorage.setItem("cw_rsvp_2026_12_25", cur ? "no" : "yes");
+  renderRsvp();
+  showToast(cur ? "참석 표시를 해제했어요" : "송년회 참석으로 표시했어요!");
+}
+
+/* Health Check */
+function renderHealth() {
+  const tk = todayKey();
+  document.getElementById("health-date-badge").textContent = tk;
+  const box = document.getElementById("health-checks");
+  box.innerHTML = "";
+  let doneCount = 0;
+  HEALTH_ITEMS.forEach(item => {
+    const key = "cw_health_" + tk + "_" + item.id;
+    const done = localStorage.getItem(key) === "1";
+    if (done) doneCount++;
+    const row = document.createElement("div");
+    row.className = "check-row" + (done ? " done" : "");
+    const left = document.createElement("span");
+    left.textContent = item.label;
+    const right = document.createElement("span");
+    right.textContent = done ? "✅ 완료" : "탭해서 체크";
+    right.style.fontWeight = "700";
+    right.style.fontSize = "0.85em";
+    row.appendChild(left);
+    row.appendChild(right);
+    row.onclick = () => {
+      localStorage.setItem(key, done ? "0" : "1");
+      renderHealth();
+    };
+    box.appendChild(row);
+  });
+  document.getElementById("home-health-score").textContent = doneCount + " / " + HEALTH_ITEMS.length + " 완료";
+  document.getElementById("bp-input").value = localStorage.getItem("cw_health_bp_" + tk) || "";
+  document.getElementById("steps-input").value = localStorage.getItem("cw_health_steps_" + tk) || "";
+}
+function saveHealthNote() {
+  const tk = todayKey();
+  localStorage.setItem("cw_health_bp_" + tk, document.getElementById("bp-input").value);
+  localStorage.setItem("cw_health_steps_" + tk, document.getElementById("steps-input").value);
+  showToast("오늘 건강 메모를 저장했어요");
+}
+
+/* Time Capsule */
+function getItemsByPrefix(prefix) {
+  const arr = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(prefix)) {
+      try {
+        arr.push({ key: k, data: JSON.parse(localStorage.getItem(k)) });
+      } catch {}
+    }
+  }
+  arr.sort((a, b) => (b.data.ts || 0) - (a.data.ts || 0));
+  return arr;
+}
+
+function addTimeCapsule() {
+  const author = document.getElementById("tc-author").value.trim() || "청우회원";
+  const msg = document.getElementById("tc-msg").value.trim();
+  if (!msg) return showToast("남길 한마디를 입력해 주세요");
+  const id = "cw_tc_" + Date.now();
+  localStorage.setItem(id, JSON.stringify({ author, msg, date: todayKey(), ts: Date.now() }));
+  document.getElementById("tc-msg").value = "";
+  renderTimeCapsule();
+  showToast("50주년 타임캡슐에 남겼어요!");
+}
+
+function renderTimeCapsule() {
+  const list = document.getElementById("tc-list");
+  list.innerHTML = "";
+  const items = getItemsByPrefix("cw_tc_");
+  if (items.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "post-item";
+    const meta = document.createElement("div");
+    meta.className = "post-meta";
+    meta.textContent = "최휘 회장 · 2026-12-06";
+    const body = document.createElement("div");
+    body.className = "post-body";
+    body.textContent = "1977년 전주에서 시작한 우리 청우회가 내년이면 50주년을 맞습니다. 친구들 모두 건강하게 오래도록 함께합시다.";
+    empty.appendChild(meta);
+    empty.appendChild(body);
+    list.appendChild(empty);
+    return;
+  }
+  items.forEach(({ key, data }) => {
+    const div = document.createElement("div");
+    div.className = "post-item";
+    const meta = document.createElement("div");
+    meta.className = "post-meta";
+    const spanL = document.createElement("span");
+    spanL.textContent = data.author + " · " + data.date;
+    const del = document.createElement("button");
+    del.className = "btn btn-sm";
+    del.style.padding = "2px 8px";
+    del.textContent = "삭제";
+    del.onclick = () => { localStorage.removeItem(key); renderTimeCapsule(); };
+    meta.appendChild(spanL);
+    meta.appendChild(del);
+    const body = document.createElement("div");
+    body.className = "post-body";
+    body.textContent = data.msg;
+    div.appendChild(meta);
+    div.appendChild(body);
+    list.appendChild(div);
+  });
+}
+
+/* Posts */
+function addPost() {
+  const author = document.getElementById("post-author").value.trim() || "청우회원";
+  const tag = document.getElementById("post-tag").value;
+  const text = document.getElementById("post-body").value.trim();
+  if (!text) return showToast("내용을 입력해 주세요");
+  const id = "cw_post_" + Date.now();
+  localStorage.setItem(id, JSON.stringify({ author, tag, text, date: todayKey(), ts: Date.now() }));
+  document.getElementById("post-body").value = "";
+  renderPosts();
+  showToast("안부 게시판에 올렸어요!");
+}
+
+function renderPosts() {
+  const list = document.getElementById("post-list");
+  list.innerHTML = "";
+  const items = getItemsByPrefix("cw_post_");
+  if (items.length === 0) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = "아직 올라온 글이 없습니다. 첫 안부 인사를 남겨 보세요!";
+    list.appendChild(p);
+    return;
+  }
+  items.forEach(({ key, data }) => {
+    const div = document.createElement("div");
+    div.className = "post-item";
+    const meta = document.createElement("div");
+    meta.className = "post-meta";
+    const left = document.createElement("span");
+    left.textContent = "[" + data.tag + "] " + data.author + " · " + data.date;
+    const del = document.createElement("button");
+    del.className = "btn btn-sm";
+    del.style.padding = "2px 8px";
+    del.textContent = "삭제";
+    del.onclick = () => { localStorage.removeItem(key); renderPosts(); };
+    meta.appendChild(left);
+    meta.appendChild(del);
+    const body = document.createElement("div");
+    body.className = "post-body";
+    body.textContent = data.text;
+    div.appendChild(meta);
+    div.appendChild(body);
+    list.appendChild(div);
+  });
+}
+
+/* Annual Officer Auto-Rotation (Rule Art. 14: 2026 = ord 8 Chair, ord 9 Sec) */
+function getOfficersForYear(year) {
+  const sorted = [...MEMBERS].sort((a, b) => a.ord - b.ord);
+  const len = sorted.length; // 13
+  const chairIdx = ((year - 2026 + 8) % len + len) % len;
+  const secIdx = ((year - 2026 + 9) % len + len) % len;
+  const nextSecIdx = ((year - 2026 + 10) % len + len) % len;
+  return {
+    year,
+    chair: sorted[chairIdx],
+    sec: sorted[secIdx],
+    nextChair: sorted[secIdx],
+    nextSec: sorted[nextSecIdx]
+  };
+}
+
+function renderAnnualOfficers() {
+  const curYear = new Date().getFullYear();
+  const off = getOfficersForYear(curYear);
+  document.getElementById("home-officer-chair").textContent = off.year + " 회장: " + off.chair.name;
+  document.getElementById("home-officer-sec").textContent = off.year + " 총무: " + off.sec.name;
+  document.getElementById("off-cur-label").textContent = off.year + "년 임원 (회칙 제14조 자동 갱신)";
+  document.getElementById("off-cur-val").textContent = "회장 " + off.chair.name + "(" + off.chair.ord + "번) · 총무 " + off.sec.name + "(" + off.sec.ord + "번)";
+  document.getElementById("off-next-val").textContent = (off.year + 1) + "년 예정: 회장 " + off.nextChair.name + " · 총무 " + off.nextSec.name + "(" + off.nextSec.ord + "번)";
+  document.getElementById("fin-title").textContent = "💰 " + off.year + " 회비 입출금 장부";
+  document.getElementById("fin-officer-names").textContent = off.year + "년 회장(" + off.chair.name + ")·총무(" + off.sec.name + ")";
+  document.getElementById("dues-year-label").textContent = String(off.year);
+
+  const sel = document.getElementById("auth-officer");
+  sel.innerHTML = "";
+  const opt1 = document.createElement("option");
+  opt1.value = off.chair.name + " (회장)";
+  opt1.textContent = off.year + " 회장 · " + off.chair.name;
+  const opt2 = document.createElement("option");
+  opt2.value = off.sec.name + " (총무)";
+  opt2.textContent = off.year + " 총무 · " + off.sec.name;
+  sel.append(opt1, opt2);
+}
+
+/* Kakao Notice Generator (plain text, no emoji/markdown) */
+function renderNotice() {
+  const off = getOfficersForYear(new Date().getFullYear());
+  const sig = "청우회 회장 " + off.chair.name + " · 총무 " + off.sec.name + " 올림";
+  const type = document.getElementById("tpl-type").value;
+  const date = document.getElementById("tpl-date").value.trim();
+  const place = document.getElementById("tpl-place").value.trim();
+  let txt = "";
+  if (type === "yearend") {
+    txt = "[청우회 " + off.year + "년 부부동반 송년회 안내]\n\n" +
+      "사랑하는 청우회 회원 여러분, 그리고 청사모 사모님 여러분 안녕하십니까.\n" +
+      "올 한 해 각자의 자리에서 건강히 애쓰신 친구분들과 함께 연말을 따뜻하게 마무리하고자 합니다.\n\n" +
+      "- 일시: " + date + "\n" +
+      "- 장소: " + place + "\n" +
+      "- 참석 대상: 청우회 회원 및 배우자(부부동반)\n" +
+      "- 주차: 건물 1층 전용 주차장 이용 가능\n\n" +
+      "바쁘시더라도 꼭 함께 자리하셔서 반가운 얼굴 뵙고 정을 나누면 좋겠습니다.\n" +
+      "원활한 자리 준비를 위해 참석 여부를 댓글이나 문자로 알려 주시면 감사하겠습니다.\n\n" +
+      sig;
+  } else if (type === "monthly") {
+    txt = "[청우회 정기 월례회 안내]\n\n" +
+      "청우회 회원 여러분 안녕하십니까.\n" +
+      "이달 정기 월례회 일정을 아래와 같이 안내드립니다.\n\n" +
+      "- 일시: " + date + "\n" +
+      "- 장소: " + place + "\n\n" +
+      "모두 건강한 모습으로 뵙겠습니다. 불참 또는 지각 시에는 임원에게 미리 알려 주시기 바랍니다.\n\n" +
+      sig;
+  } else {
+    txt = "[청우회 애경사 안내]\n\n" +
+      "청우회 회원 여러분께 소식 전합니다.\n\n" +
+      "- 일시: " + date + "\n" +
+      "- 장소: " + place + "\n\n" +
+      "오랜 우정으로 함께하는 우리 청우회인 만큼, 바쁘시더라도 따뜻한 마음으로 함께해 주시면 감사하겠습니다.\n\n" +
+      sig;
+  }
+  document.getElementById("tpl-output").value = txt;
+}
+
+function selectNotice() {
+  const out = document.getElementById("tpl-output");
+  out.focus();
+  out.select();
+  out.setSelectionRange(0, out.value.length);
+  showToast("전체 선택되었어요! 길게 눌러 '복사'를 누르세요.");
+}
+
+/* Rotation & Members & Dues */
+function renderRotation() {
+  const off = getOfficersForYear(new Date().getFullYear());
+  const tbody = document.getElementById("rotation-tbody");
+  tbody.innerHTML = "";
+  [...MEMBERS].sort((a, b) => a.ord - b.ord).forEach(m => {
+    const tr = document.createElement("tr");
+    let role = "순번 대기";
+    if (m.ord === off.chair.ord) role = off.year + " 회장 (권한)";
+    else if (m.ord === off.sec.ord) role = off.year + " 총무 (권한)";
+    else if (m.ord === off.nextSec.ord) role = (off.year + 1) + " 총무 예정";
+    [m.ord + "번", m.name, m.yusa + "번", role].forEach(val => {
+      const td = document.createElement("td");
+      td.textContent = val;
+      if (m.ord === off.chair.ord || m.ord === off.sec.ord) td.style.fontWeight = "700";
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+let showPhones = false;
+function phoneNotice() {
+  showToast("개인정보 보호를 위해 끝 4자리만 표시됩니다. 전체 번호는 회장·총무에게 문의해 주세요.");
+}
+function togglePhoneMask() {
+  phoneNotice();
+}
+function maskPhone(p) {
+  return p.replace(/(\d{3})-(\d{3,4})-(\d{4})/, "$1-****-$3");
+}
+
+function renderMembers() {
+  const q = (document.getElementById("member-search").value || "").trim();
+  const tbody = document.getElementById("members-tbody");
+  tbody.innerHTML = "";
+  MEMBERS.filter(m => !q || m.name.includes(q) || m.spouse.includes(q)).forEach(m => {
+    const tr = document.createElement("tr");
+    const cells = [
+      m.name,
+      m.spouse,
+      m.bday,
+      showPhones ? m.phone : maskPhone(m.phone),
+      m.history
+    ];
+    cells.forEach(c => {
+      const td = document.createElement("td");
+      td.textContent = c;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+function renderDues() {
+  const grid = document.getElementById("dues-grid");
+  grid.innerHTML = "";
+  const curYear = new Date().getFullYear();
+  document.getElementById("dues-hint").textContent = treasurerMode
+    ? "임원 인증됨: 회원을 탭하여 납부 상태를 변경할 수 있습니다."
+    : "일반 회원은 조회 전용입니다. 회장·총무 인증 시 납부 상태를 변경할 수 있습니다.";
+  MEMBERS.forEach(m => {
+    const key = "cw_dues_" + curYear + "_" + m.name;
+    const saved = localStorage.getItem(key);
+    const paid = saved !== null ? saved === "1" : (curYear === 2026 ? m.dues26 : false);
+    const btn = document.createElement("div");
+    btn.className = "check-row" + (paid ? " done" : "");
+    btn.style.marginBottom = "0";
+    btn.style.cursor = treasurerMode ? "pointer" : "default";
+    const left = document.createElement("span");
+    left.textContent = m.name;
+    const right = document.createElement("span");
+    right.textContent = paid ? "✅ 완납" : "미납";
+    right.style.fontWeight = "700";
+    btn.appendChild(left);
+    btn.appendChild(right);
+    if (treasurerMode) {
+      btn.onclick = () => {
+        localStorage.setItem(key, paid ? "0" : "1");
+        renderDues();
+      };
+    }
+    grid.appendChild(btn);
+  });
+}
+
+/* 1/N Split Calculator */
+function calcSplit() {
+  const total = Number(document.getElementById("calc-total").value) || 0;
+  const sup = Number(document.getElementById("calc-support").value) || 0;
+  const ppl = Math.max(1, Number(document.getElementById("calc-people").value) || 1);
+  const diff = total - sup;
+  const box = document.getElementById("calc-result");
+  if (diff <= 0) {
+    box.textContent = "지원금 내에서 모두 해결됩니다! 잔여 한도: " + Math.abs(diff).toLocaleString() + "원";
+  } else {
+    const per = Math.ceil(diff / ppl);
+    box.textContent = "초과 지출: " + diff.toLocaleString() + "원 → 1인당 분담금 약 " + per.toLocaleString() + "원 (" + ppl + "명 기준)";
+  }
+}
+
+/* 2026 Ledger (Treasurer Mode) */
+const DEFAULT_TX = [
+  { id: "init_1", date: "2026-01-01", type: "in", cat: "이월금", who: "전기(2025) 이월", memo: "2025년 말 잔액 이월", amount: 7491546 },
+  { id: "init_2", date: "2026-01-23", type: "in", cat: "연회비", who: "한종석", memo: "2026년 연회비", amount: 300000 },
+  { id: "init_3", date: "2026-01-31", type: "in", cat: "연회비", who: "임태빈", memo: "2026년 연회비", amount: 300000 },
+  { id: "init_4", date: "2026-01-31", type: "out", cat: "월례회/유사비", who: "청우회", memo: "유사비 지원 (1월 인계분)", amount: 65000 }
+];
+
+let treasurerMode = false;
+let activeOfficerName = "";
+let editingTxId = null;
+
+function getOfficerPin() {
+  return localStorage.getItem("cw_officer_pin") || "1977";
+}
+
+function openOfficerAuth() {
+  if (treasurerMode) {
+    treasurerMode = false;
+    activeOfficerName = "";
+    document.getElementById("treasurer-panel").style.display = "none";
+    document.getElementById("officer-auth-box").style.display = "none";
+    document.getElementById("treasurer-toggle-btn").textContent = "🔐 회장·총무 인증";
+    document.getElementById("treasurer-toggle-btn").className = "btn btn-sm";
+    renderLedger();
+    renderDues();
+    showToast("조회 전용 모드로 돌아갔습니다");
+    return;
+  }
+  const box = document.getElementById("officer-auth-box");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function closeOfficerAuth() {
+  document.getElementById("officer-auth-box").style.display = "none";
+}
+
+function verifyOfficer() {
+  const pin = document.getElementById("auth-pin").value.trim();
+  if (pin !== getOfficerPin()) {
+    return showToast("인증번호가 맞지 않습니다 (초기번호: 1977)");
+  }
+  activeOfficerName = document.getElementById("auth-officer").value;
+  treasurerMode = true;
+  document.getElementById("auth-pin").value = "";
+  document.getElementById("officer-auth-box").style.display = "none";
+  document.getElementById("treasurer-panel").style.display = "block";
+  document.getElementById("active-officer-badge").textContent = "권한: " + activeOfficerName;
+  document.getElementById("treasurer-toggle-btn").textContent = "🔓 임원 권한 끄기";
+  document.getElementById("treasurer-toggle-btn").className = "btn btn-primary btn-sm";
+  if (!document.getElementById("tx-date").value) {
+    document.getElementById("tx-date").value = todayKey();
+  }
+  renderLedger();
+  renderDues();
+  showToast(activeOfficerName + " 권한으로 열렸어요!");
+}
+
+function changeOfficerPin() {
+  const np = document.getElementById("new-pin-input").value.trim();
+  if (np.length < 4) return showToast("4자리 이상 숫자로 입력해 주세요");
+  localStorage.setItem("cw_officer_pin", np);
+  document.getElementById("new-pin-input").value = "";
+  showToast("임원 인증번호를 변경했어요!");
+}
+
+function loadTxList() {
+  const map = new Map();
+  DEFAULT_TX.forEach(t => map.set(t.id, { ...t }));
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("cw_tx_")) {
+      try {
+        const val = JSON.parse(localStorage.getItem(k));
+        if (val && val.deleted) {
+          map.delete(val.id);
+        } else if (val && val.id) {
+          map.set(val.id, val);
+        }
+      } catch {}
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+function toggleTreasurerMode() {
+  treasurerMode = !treasurerMode;
+  document.getElementById("treasurer-panel").style.display = treasurerMode ? "block" : "none";
+  document.getElementById("treasurer-toggle-btn").textContent = treasurerMode ? "🔓 입력 모드 끄기" : "🔐 총무·임원 입력 모드";
+  document.getElementById("treasurer-toggle-btn").className = treasurerMode ? "btn btn-primary btn-sm" : "btn btn-sm";
+  if (treasurerMode && !document.getElementById("tx-date").value) {
+    document.getElementById("tx-date").value = todayKey();
+  }
+  renderLedger();
+}
+
+function saveTx() {
+  const date = document.getElementById("tx-date").value.trim() || todayKey();
+  const type = document.getElementById("tx-type").value;
+  const cat = document.getElementById("tx-cat").value;
+  const who = document.getElementById("tx-who").value.trim();
+  const memo = document.getElementById("tx-memo").value.trim();
+  const amount = Math.abs(Number(document.getElementById("tx-amount").value) || 0);
+  if (!who || amount <= 0) return showToast("대상과 금액을 정확히 입력해 주세요");
+  const id = editingTxId || ("tx_" + Date.now());
+  localStorage.setItem("cw_tx_" + id, JSON.stringify({ id, date, type, cat, who, memo, amount }));
+  cancelEditTx();
+  renderLedger();
+  showToast(editingTxId ? "내역을 수정했어요!" : "새 내역을 장부에 기록했어요!");
+}
+
+function editTx(tx) {
+  editingTxId = tx.id;
+  document.getElementById("tx-date").value = tx.date;
+  document.getElementById("tx-type").value = tx.type;
+  document.getElementById("tx-cat").value = tx.cat;
+  document.getElementById("tx-who").value = tx.who;
+  document.getElementById("tx-memo").value = tx.memo || "";
+  document.getElementById("tx-amount").value = tx.amount;
+  document.getElementById("tx-form-title").textContent = "✏️ 회비 내역 수정 중";
+  document.getElementById("tx-submit-btn").textContent = "수정 저장하기";
+  document.getElementById("tx-cancel-edit").style.display = "inline-flex";
+}
+
+function cancelEditTx() {
+  editingTxId = null;
+  document.getElementById("tx-date").value = todayKey();
+  document.getElementById("tx-who").value = "";
+  document.getElementById("tx-memo").value = "";
+  document.getElementById("tx-amount").value = "";
+  document.getElementById("tx-form-title").textContent = "✍️ 회비 입출금 내역 추가 (총무 권한)";
+  document.getElementById("tx-submit-btn").textContent = "내역 추가하기";
+  document.getElementById("tx-cancel-edit").style.display = "none";
+}
+
+function deleteTx(id) {
+  localStorage.setItem("cw_tx_" + id, JSON.stringify({ id, deleted: true }));
+  if (editingTxId === id) cancelEditTx();
+  renderLedger();
+  showToast("내역을 삭제했어요");
+}
+
+function renderLedger() {
+  const list = loadTxList();
+  let totalIn = 0, totalOut = 0;
+  list.forEach(t => {
+    if (t.type === "in") totalIn += t.amount;
+    else totalOut += t.amount;
+  });
+  const bal = totalIn - totalOut;
+  document.getElementById("fin-total-in").textContent = totalIn.toLocaleString() + "원";
+  document.getElementById("fin-total-out").textContent = totalOut.toLocaleString() + "원";
+  document.getElementById("fin-balance").textContent = bal.toLocaleString() + "원";
+  document.getElementById("home-balance").textContent = bal.toLocaleString() + "원";
+
+  document.querySelectorAll(".tx-admin-col").forEach(el => {
+    el.style.display = treasurerMode ? "table-cell" : "none";
+  });
+
+  const tbody = document.getElementById("tx-tbody");
+  tbody.innerHTML = "";
+  list.slice().reverse().forEach(t => {
+    const tr = document.createElement("tr");
+    const tdDate = document.createElement("td"); tdDate.textContent = t.date;
+    const tdType = document.createElement("td");
+    tdType.textContent = t.type === "in" ? "입금" : "출금";
+    tdType.style.color = t.type === "in" ? "var(--primary)" : "var(--red)";
+    tdType.style.fontWeight = "700";
+    const tdCat = document.createElement("td"); tdCat.textContent = t.cat;
+    const tdDesc = document.createElement("td"); tdDesc.textContent = t.who + (t.memo ? " (" + t.memo + ")" : "");
+    const tdAmt = document.createElement("td"); tdAmt.className = "num";
+    tdAmt.textContent = (t.type === "in" ? "+" : "-") + t.amount.toLocaleString();
+    tr.append(tdDate, tdType, tdCat, tdDesc, tdAmt);
+
+    if (treasurerMode) {
+      const tdAdm = document.createElement("td");
+      const btnE = document.createElement("button");
+      btnE.className = "btn btn-sm";
+      btnE.style.padding = "3px 7px";
+      btnE.textContent = "수정";
+      btnE.onclick = () => editTx(t);
+      const btnD = document.createElement("button");
+      btnD.className = "btn btn-sm";
+      btnD.style.padding = "3px 7px";
+      btnD.style.marginLeft = "4px";
+      btnD.textContent = "삭제";
+      btnD.onclick = () => deleteTx(t.id);
+      tdAdm.append(btnE, btnD);
+      tr.appendChild(tdAdm);
+    }
+    tbody.appendChild(tr);
+  });
+}
+
+/* Init */
+(function init() {
+  const savedScale = Number(localStorage.getItem("cw_font_scale")) || 1;
+  setFontScale(savedScale);
+  const savedTab = sessionStorage.getItem("cw_active_tab");
+  if (savedTab && document.getElementById("tab-" + savedTab)) switchTab(savedTab);
+  renderAnnualOfficers();
+  updateD50();
+  renderRsvp();
+  renderHealth();
+  renderTimeCapsule();
+  renderPosts();
+  renderNotice();
+  renderRotation();
+  renderMembers();
+  renderDues();
+  renderLedger();
+  calcSplit();
+})();
+
+/* 단풍이(피클) 수정 요청 안내 — 웹에서는 prompt: 링크 대신 안내 메시지 */
+function askDanpung() {
+  showToast("피클 앱에서 단풍이에게 말씀해 주시면 이 화면을 바로 고쳐 드려요.");
+  setTimeout(function () {
+    alert("청우회 웹앱은 단풍이(피클)가 관리합니다.\n\n· 수정 요청: 피클 앱에서 '청우회 앱에 ○○을 추가해 줘'라고 말씀해 주세요.\n· 회장·총무 연락처: 자료실 → 회원 명부·임원 순번 참고\n\n* 화면의 게시판·장부 입력은 이 기기 브라우저에만 저장됩니다.");
+  }, 300);
+}
+</script>
+<script>
+/* PWA: 설치 안내 + 서비스 워커 등록 */
+(function setupPWA() {
+  var banner = document.getElementById('install-banner');
+  var btn = document.getElementById('install-btn');
+  var text = document.getElementById('install-text');
+  var deferred = null;
+  if (!banner) return;
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+  function recentlyDismissed() {
+    var t = Number(localStorage.getItem('cw_install_dismissed') || 0);
+    return t > 0 && (Date.now() - t) < 14 * 24 * 3600 * 1000;
+  }
+  function show(msg, withBtn) {
+    if (isStandalone() || recentlyDismissed()) return;
+    text.textContent = msg;
+    btn.style.display = withBtn ? 'inline-flex' : 'none';
+    banner.style.display = 'flex';
+  }
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isSafari = isIOS && !/CriOS|FxiOS|EdgiOS|Whale/.test(ua);
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    show('홈 화면에 추가하면 앱처럼 아이콘으로 열리고, 인터넷이 없어도 열립니다.', true);
+  });
+  window.addEventListener('appinstalled', function () {
+    banner.style.display = 'none';
+    if (window.showToast) showToast('홈 화면에 앱이 추가되었습니다');
+  });
+
+  window.doInstall = function () {
+    if (!deferred) {
+      if (window.showToast) showToast("브라우저 메뉴에서 '홈 화면에 추가'를 선택해 주세요");
+      return;
+    }
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; banner.style.display = 'none'; });
+  };
+  window.dismissInstall = function () {
+    localStorage.setItem('cw_install_dismissed', String(Date.now()));
+    banner.style.display = 'none';
+  };
+
+  setTimeout(function () {
+    if (banner.style.display === 'flex') return;
+    if (isSafari) {
+      show("Safari 하단의 공유 버튼(□↑)을 누른 뒤 '홈 화면에 추가'를 선택하면 앱처럼 쓸 수 있어요.", false);
+    } else if (/Android/.test(ua)) {
+      show("브라우저 오른쪽 위 메뉴(⋮)에서 '홈 화면에 추가'를 선택하면 앱처럼 쓸 수 있어요.", false);
+    } else {
+      show("스마트폰에서 이 주소를 열고 '홈 화면에 추가'를 선택하면 앱처럼 쓸 수 있어요.", false);
+    }
+  }, 1500);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>

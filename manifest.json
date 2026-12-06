@@ -1,0 +1,18 @@
+{
+  "name": "청우회 50년 · 운영과 우정",
+  "short_name": "청우회",
+  "description": "전주공고 야간부 74년 입학 청우회 — 50년의 우정, 회칙·회계·소통·건강관리",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F9F7F2",
+  "theme_color": "#1B4965",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
