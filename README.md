@@ -5,7 +5,7 @@ PC·스마트폰 브라우저에서 바로 열리고, 스마트폰에서 **홈 �
 
 ## 주소
 
-- 웹: `https://hcseoul01-hc.github.io/cheongwoohoe/`
+- 웹: `https://hcseoul01-hc.github.io/cwh/`
 
 ## 화면 구성 (5개 탭)
 
